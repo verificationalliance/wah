@@ -1,0 +1,9 @@
+{"version": 1, "project": "proofs/lean",
+ "modules": ["WahProofs"],
+ "claims": [
+  {"says": "For any list of field size classes up to 4 (1 to 16 bytes), the model of WAH's struct layout builder places the fields so that no two of them overlap.", "theorem": "Wah.Layout.layout_disjoint", "about": "model"},
+  {"says": "For any well-formed module and any hash mixer, the model of WAH's canonical_map sends every type to the least type equivalent to it in the Wasm spec (same closed form).", "theorem": "Wah.Types.wah_canonicalMap_least", "about": "model"},
+  {"says": "In a well-formed module, the model of wah_type_is_subtype using WAH's canonical map returns true exactly when spec subtyping holds between the closed forms of two valid types.", "theorem": "Wah.Subtype.wah_type_is_subtype_spec", "about": "model"},
+  {"says": "For valid modules with canonical maps to least equivalent types and rec groups nested within WAH's depth limit, the model of wah_cross_module_subtype agrees exactly with spec subtyping.", "theorem": "Wah.CrossSub.crossSub_iff", "about": "model"},
+  {"says": "If the model of wah_check_lowered_code accepts a function whose subtyping is a preorder keeping references apart, with agreeing layouts, no reachable abstract-machine state goes wrong.", "theorem": "Wah.Lowered.check_sound", "about": "model"}
+ ]}
